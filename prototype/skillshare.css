@@ -247,8 +247,15 @@ html[data-theme="light"] .btn.primary:hover { background: var(--red-dark); filte
   background: transparent;
   font-size: 15px;
   min-width: 0;
+  width: 100%;
 }
 .search-box input::placeholder { color: #9aa3ad; }
+/* type=search can add a clear control that steals space while typing */
+.search-box input[type="search"]::-webkit-search-decoration,
+.search-box input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
 
 .grid {
   display: grid;

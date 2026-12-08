@@ -1,14 +1,14 @@
 # SkillShare Roadmap
 
-Internal CIBC tool for sharing VS Code Agent Skills (`SKILL.md` for GitHub Copilot). Visual sibling to [LaunchPad](https://cibc-launchpad.vercel.app).
+Internal CIBC tool for sharing VS Code Agent Skills (`SKILL.md` for GitHub Copilot), focused on **design and content writing** with **Figma** at the center. Visual sibling to [LaunchPad](https://cibc-launchpad.vercel.app).
 
 ## Problem
 
-Teams invent the same agent workflows in isolation. Skills live in personal folders or buried in repos. There is no easy place to discover, preview, and install a teammate’s `SKILL.md`.
+Designers and content writers invent the same agent workflows in isolation — Figma critique, copy-from-comps, headline variants, handoff notes. Skills live in personal folders or buried in repos. There is no easy place to discover, preview, and install a teammate’s `SKILL.md`.
 
 ## Audience
 
-CIBC builders using VS Code + Copilot (IE, product, engineering, content). Prototype audience first; broader bank roll-out later if useful.
+CIBC design and content teams using VS Code + Copilot (and Figma daily). Prototype audience first; broader bank roll-out later if useful.
 
 ## Principles
 
@@ -89,3 +89,4 @@ Next.js + Convex + Clerk.
 | 2026-12-08 | Match LaunchPad look/feel |
 | 2026-12-08 | Static prototype before Convex/Clerk build |
 | 2026-12-08 | Target VS Code Copilot Agent Skills (not Cursor paths) |
+| 2026-12-08 | Primary audience: design + content; Figma-critical skills |

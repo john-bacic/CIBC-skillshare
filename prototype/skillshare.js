@@ -1,90 +1,114 @@
 (() => {
   const SEED = [
     {
-      slug: "commit-messages",
-      name: "commit-messages",
+      slug: "figma-to-copy",
+      name: "figma-to-copy",
       description:
-        "Generate concise commit messages from staged diffs. Use when the user asks for a commit message or to summarize staged changes.",
-      authorName: "Jordan Lee",
-      tags: ["git", "workflow"],
+        "Turn Figma frames and annotations into on-brand UI and campaign copy. Use when writing from a Figma file, design screenshot, or frame link.",
+      authorName: "Maya Chen",
+      tags: ["figma", "content", "design"],
       updatedAt: "2026-12-06",
       content: `---
-name: commit-messages
-description: Generate concise commit messages from staged diffs. Use when the user asks for a commit message or to summarize staged changes.
+name: figma-to-copy
+description: Turn Figma frames and annotations into on-brand UI and campaign copy. Use when writing from a Figma file, design screenshot, or frame link.
 ---
 
-# Commit messages
+# Figma → copy
+
+## Process
+1. Identify frame purpose (hero, module, email, modal)
+2. Pull visible labels, CTAs, and helper text
+3. Rewrite for CIBC tone — clear, confident, plain language
+4. Flag missing legal / rate / disclaimer slots as TBD
 
 ## Rules
-- Prefer imperative mood ("Add", "Fix", not "Added")
-- One line under 72 chars when possible
-- Explain why, not only what, when non-obvious
-
-## Output
-Return only the commit message unless asked for a body.
+- Never invent product rates or offers
+- Match hierarchy in the design (H1 / sub / CTA)
+- Prefer short lines that fit the layout
 `,
     },
     {
-      slug: "pr-review-cibc",
-      name: "pr-review-cibc",
+      slug: "figma-design-critique",
+      name: "figma-design-critique",
       description:
-        "Review pull requests for clarity, risk, and CIBC-style checklist items. Use when reviewing a PR or diff.",
-      authorName: "Aisha Khan",
-      tags: ["review", "engineering"],
-      updatedAt: "2026-12-04",
+        "Review Figma layouts for hierarchy, spacing, accessibility, and brand fit. Use when critiquing a file, frame, or prototype.",
+      authorName: "Alex Rivera",
+      tags: ["figma", "design", "review"],
+      updatedAt: "2026-12-05",
       content: `---
-name: pr-review-cibc
-description: Review pull requests for clarity, risk, and CIBC-style checklist items. Use when reviewing a PR or diff.
+name: figma-design-critique
+description: Review Figma layouts for hierarchy, spacing, accessibility, and brand fit. Use when critiquing a file, frame, or prototype.
 ---
 
-# PR review
+# Figma design critique
 
 ## Checklist
-1. Correctness and edge cases
-2. Security / data handling
-3. Tests or reasoning for no tests
-4. Naming and readability
+1. Visual hierarchy and scan path
+2. Spacing rhythm and alignment
+3. Contrast / tap targets
+4. Component consistency vs design system
+5. Content fit (overflow, truncation)
 
 ## Tone
-Direct, specific, no filler. Flag blockers vs nits.
+Specific and actionable. Separate blockers from polish.
 `,
     },
     {
-      slug: "newsletter-html",
-      name: "newsletter-html",
+      slug: "campaign-headline",
+      name: "campaign-headline",
       description:
-        "Convert campaign copy into structured HTML newsletter sections. Use when building or editing email newsletter markup.",
+        "Draft and variants of campaign headlines and subheads for Investor's Edge. Use when writing headlines, subject lines, or hero copy.",
       authorName: "Sam Ortiz",
-      tags: ["content", "email"],
-      updatedAt: "2026-11-28",
+      tags: ["content", "campaigns"],
+      updatedAt: "2026-12-04",
       content: `---
-name: newsletter-html
-description: Convert campaign copy into structured HTML newsletter sections. Use when building or editing email newsletter markup.
+name: campaign-headline
+description: Draft and variants of campaign headlines and subheads for Investor's Edge. Use when writing headlines, subject lines, or hero copy.
 ---
 
-# Newsletter HTML
+# Campaign headlines
 
-Preserve brand voice. Prefer semantic sections over nested tables unless the template requires tables.
-Ask for missing CTA destination before inventing URLs.
+Offer 5–8 options: benefit-led, curiosity, plain-spoken.
+Keep claims truthful; mark anything needing compliance as TBD.
+Pair each headline with a matching subhead under ~90 characters.
 `,
     },
     {
-      slug: "brief-from-notes",
-      name: "brief-from-notes",
+      slug: "newsletter-sections",
+      name: "newsletter-sections",
       description:
-        "Turn messy meeting notes into a LaunchPad-style campaign brief outline. Use when drafting a brief from notes or an email dump.",
+        "Structure newsletter and email sections from briefs or Figma email comps. Use when drafting newsletter HTML copy or email modules.",
       authorName: "Priya Shah",
-      tags: ["campaigns", "launchpad"],
+      tags: ["content", "email", "figma"],
       updatedAt: "2026-12-01",
       content: `---
-name: brief-from-notes
-description: Turn messy meeting notes into a LaunchPad-style campaign brief outline. Use when drafting a brief from notes or an email dump.
+name: newsletter-sections
+description: Structure newsletter and email sections from briefs or Figma email comps. Use when drafting newsletter HTML copy or email modules.
 ---
 
-# Brief from notes
+# Newsletter sections
 
-Extract: what, who, when, why, constraints.
-Mark unknowns as TBD — never invent client names or account details.
+Map each Figma module to: eyebrow, headline, body, CTA.
+Preserve brand voice. Ask for missing CTA destinations before inventing URLs.
+`,
+    },
+    {
+      slug: "design-spec-notes",
+      name: "design-spec-notes",
+      description:
+        "Write handoff notes and content specs from Figma for eng and content partners. Use when documenting spacing, states, or copy slots.",
+      authorName: "Jordan Lee",
+      tags: ["figma", "design", "handoff"],
+      updatedAt: "2026-11-28",
+      content: `---
+name: design-spec-notes
+description: Write handoff notes and content specs from Figma for eng and content partners. Use when documenting spacing, states, or copy slots.
+---
+
+# Design spec notes
+
+Capture: variants, empty/error states, responsive behavior, content character limits.
+Reference frame names. Don't invent tokens that aren't in the file.
 `,
     },
   ];
@@ -169,48 +193,69 @@ Mark unknowns as TBD — never invent client names or account details.
     return renderHome();
   }
 
-  function renderHome(q = "") {
-    const query = q.trim().toLowerCase();
-    const skills = allSkills().filter((s) => {
-      if (!query) return true;
+  function matchSkills(q) {
+    const words = q
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+    return allSkills().filter((s) => {
+      if (!words.length) return true;
       const hay = [s.name, s.description, s.authorName, ...(s.tags || [])].join(" ").toLowerCase();
-      return hay.includes(query);
+      return words.every((w) => hay.includes(w));
     });
+  }
 
-    app.innerHTML = `
-      <div class="view">
-        <section class="hero">
-          <h1>Share VS Code skills<br /><b>across the team</b></h1>
-          <p class="sub">Browse, preview, and copy Agent Skills (SKILL.md) for Copilot in VS Code. Install into ~/.copilot/skills/ or .github/skills/.</p>
-        </section>
-        <div class="toolbar">
-          <label class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="search" type="search" placeholder="Search skills…" value="${esc(q)}" autocomplete="off" />
-          </label>
-          <button class="btn primary" type="button" data-nav="publish">Publish a skill</button>
-        </div>
-        <div class="grid" id="grid">
-          ${
-            skills.length
-              ? skills
-                  .map(
-                    (s) => `
+  function skillCardsHtml(skills, q) {
+    if (!skills.length) {
+      return `<div class="empty">No skills match “${esc(q)}”.</div>`;
+    }
+    return skills
+      .map(
+        (s) => `
             <button class="card" type="button" data-slug="${esc(s.slug)}">
               <div class="chips">${(s.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
               <h3>${esc(s.name)}</h3>
               <p class="desc">${esc(s.description)}</p>
               <div class="card-meta"><span>${esc(s.authorName)}</span><span>${esc(s.updatedAt || "just now")}</span></div>
             </button>`
-                  )
-                  .join("")
-              : `<div class="empty">No skills match “${esc(q)}”.</div>`
-          }
+      )
+      .join("");
+  }
+
+  function filterHomeGrid(q) {
+    const grid = $("#grid");
+    if (!grid) return;
+    grid.innerHTML = skillCardsHtml(matchSkills(q), q);
+  }
+
+  function renderHome(q = "") {
+    app.innerHTML = `
+      <div class="view">
+        <section class="hero">
+          <h1>Share design & content skills<br /><b>built around Figma</b></h1>
+          <p class="sub">Agent Skills (SKILL.md) for writers and designers in VS Code — critique frames, draft copy from comps, hand off specs. Install into ~/.copilot/skills/ or .github/skills/.</p>
+        </section>
+        <div class="toolbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search Figma, copy, headlines…" value="${esc(q)}" autocomplete="off" spellcheck="false" />
+          </label>
+          <button class="btn primary" type="button" data-nav="publish">Publish a skill</button>
         </div>
+        <div class="grid" id="grid">${skillCardsHtml(matchSkills(q), q)}</div>
         <p class="fineprint">Prototype: use fake data only. Don’t enter client names, account numbers, or confidential content. Nothing is saved to a server.</p>
       </div>`;
 
-    $("#search")?.addEventListener("input", (e) => renderHome(e.target.value));
+    const input = $("#search");
+    input?.addEventListener("input", (e) => filterHomeGrid(e.target.value));
+    // Keep focus while composing full words — never remount the input on each keystroke
+    input?.focus();
+    if (q && input) {
+      const len = input.value.length;
+      input.setSelectionRange(len, len);
+    }
+
     $("#grid")?.addEventListener("click", (e) => {
       const card = e.target.closest("[data-slug]");
       if (card) location.hash = `#/s/${card.dataset.slug}`;
